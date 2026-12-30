@@ -33,9 +33,9 @@
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 21px; border:1px solid var(--green); border-radius:3px; background:var(--green); color:white; font-size:12px; font-weight:700; letter-spacing:.035em; transition:transform .2s, background .2s; cursor:pointer; }
     .button:hover { transform:translateY(-2px); background:#125879; }
     .button.ghost { color:var(--ink); background:transparent; border-color:#ffffffa8; }
-    .menu-toggle { display:none; border:0; background:none; color:var(--ink); font-size:25px; }
+    .menu-toggle { display:none; min-width:44px; min-height:44px; flex:none; place-items:center; padding:0; border:0; background:none; color:var(--ink); font-size:25px; cursor:pointer; }
     .hero { min-height:min(730px, calc(100svh - 78px)); position:relative; display:grid; align-items:center; overflow:hidden; color:white; background:#173e68; }
-    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,35,76,.78) 0%,rgba(16,48,92,.52) 47%,rgba(16,48,92,.12) 100%),url('/images/resort/house-exterior.jpg') center 54%/cover; transform:scale(1.01); }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(12,35,76,.78) 0%,rgba(16,48,92,.52) 47%,rgba(16,48,92,.12) 100%),var(--hero-background-image,url('/images/resort/house-exterior.jpg')) center 54%/cover; transform:scale(1.01); }
     .hero .wrap { width:min(1680px, calc(100% - 64px)); }
     .hero-content { position:relative; z-index:1; width:calc(100% - clamp(0px, 3vw, 48px)); max-width:680px; margin-left:clamp(0px, 3vw, 48px); padding:95px 0 110px; }
     .eyebrow { margin:0 0 16px; font-size:10px; font-weight:750; letter-spacing:.25em; text-transform:uppercase; color:#d9c39d; }
@@ -55,6 +55,46 @@
     .about-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(32px,4vw,64px); }
     .about-photo { min-height:460px; position:relative; }
     .about-photo img { position:absolute; inset:0; height:100%; }
+    .tour-carousel { min-height:460px; overflow:hidden; isolation:isolate; border-radius:10px; background:var(--ink); touch-action:pan-y; }
+    .tour-carousel__slides,.tour-carousel__slide,.tour-carousel__shade { position:absolute; inset:0; }
+    .tour-carousel__slide { z-index:0; overflow:hidden; opacity:0; pointer-events:none; transition:opacity .8s ease; }
+    .tour-carousel__slide.is-active { z-index:1; opacity:1; pointer-events:auto; }
+    .tour-carousel__slide > img { width:100%; height:100%; object-fit:cover; transform:scale(1.07); transition:transform 6.4s ease; }
+    .tour-carousel__slide.is-active > img { transform:scale(1); }
+    .tour-carousel__shade { background:linear-gradient(90deg,rgba(8,24,46,.55),rgba(8,24,46,.15) 62%,rgba(8,24,46,.02)),linear-gradient(0deg,rgba(8,24,46,.58),transparent 54%); }
+    .tour-carousel__copy { position:absolute; z-index:2; left:clamp(20px,3vw,32px); bottom:164px; width:min(390px,calc(100% - 48px)); color:#fff; }
+    .tour-carousel__eyebrow { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 9px; color:#e7c99e; font-size:9px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    .tour-carousel__title { margin:0 0 13px; font:400 clamp(28px,3.2vw,40px)/1.04 Georgia,"Times New Roman",serif; letter-spacing:-.03em; }
+    .tour-carousel__details-button { display:inline-flex; min-height:38px; align-items:center; gap:12px; padding:9px 14px; border:1px solid #ffffffb8; border-radius:5px; color:#fff; background:#142b5270; font-size:11px; font-weight:750; cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+    .tour-carousel__details-button:hover,.tour-carousel__details-button:focus-visible { border-color:#fff; background:#142b52d9; transform:translateY(-1px); }
+    .tour-carousel__details-button:focus-visible { outline:2px solid #f1cf9e; outline-offset:3px; }
+    .tour-carousel__controls { position:absolute; z-index:3; top:20px; right:22px; display:flex; gap:7px; }
+    .tour-carousel__control { display:grid; width:40px; height:40px; place-items:center; border:1px solid #ffffff85; border-radius:50%; color:#fff; background:#142b5266; font:400 23px/1 Georgia,serif; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
+    .tour-carousel__control:hover,.tour-carousel__control:focus-visible { border-color:#fff; background:#142b52d9; }
+    .tour-carousel__control:focus-visible,.tour-carousel__preview:focus-visible { outline:2px solid #f1cf9e; outline-offset:3px; }
+    .tour-carousel__previews { position:absolute; z-index:3; right:22px; bottom:18px; display:flex; width:min(320px,calc(100% - 44px)); gap:9px; overflow-x:auto; padding:3px; scrollbar-width:none; }
+    .tour-carousel__previews::-webkit-scrollbar { display:none; }
+    .tour-carousel__preview { position:relative; flex:0 0 94px; height:119px; overflow:hidden; padding:0; border:1px solid #ffffff8a; border-radius:8px; color:#fff; background:#142b52; text-align:left; cursor:pointer; scroll-snap-align:start; transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .45s ease,border-color .25s ease; }
+    .tour-carousel__preview.is-next { border-color:#e7c99e; }
+    .tour-carousel__preview img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+    .tour-carousel__preview:hover img { transform:scale(1.06); }
+    .tour-carousel__preview::after { position:absolute; inset:35% 0 0; content:""; background:linear-gradient(transparent,rgba(8,24,46,.9)); }
+    .tour-carousel__preview span { position:absolute; z-index:1; right:7px; bottom:8px; left:7px; font-size:9px; font-weight:750; line-height:1.25; text-shadow:0 1px 5px #000; }
+    .tour-details { position:fixed; inset:0; width:min(860px,calc(100vw - 36px)); max-width:none; height:min(590px,calc(100vh - 48px)); max-height:none; margin:auto; grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr); overflow:hidden; padding:0; border:0; border-radius:12px; color:var(--ink); background:#fff; box-shadow:0 24px 80px #06172d66; }
+    .tour-details[open] { display:grid; }
+    .tour-details::backdrop { background:rgba(7,20,37,.7); backdrop-filter:blur(4px); }
+    .tour-details .tour-details__image { position:relative; inset:auto; width:100%; height:100%; min-height:0; object-fit:cover; background:#152b4d; }
+    .tour-details__body { position:relative; min-width:0; overflow-y:auto; padding:62px 34px 32px; }
+    .tour-details__close { position:absolute; z-index:2; top:12px; right:12px; display:grid; width:40px; height:40px; place-items:center; border:1px solid #d6dde4; border-radius:50%; color:var(--ink); background:#fff; font-size:24px; line-height:1; cursor:pointer; }
+    .tour-details__close:hover,.tour-details__close:focus-visible { background:#edf4f6; }
+    .tour-details__close:focus-visible { outline:2px solid #176a8a; outline-offset:3px; }
+    .tour-details__kicker { margin:0 0 10px; color:#a66a2a; font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .tour-details__title { margin:0 0 18px; color:var(--ink); font:400 clamp(29px,4vw,40px)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.03em; }
+    .tour-details__content { color:#526274; font-size:14px; line-height:1.7; }
+    .tour-details__content p { margin:0 0 16px; }
+    .tour-details__content h3 { margin:22px 0 7px; color:var(--ink); font-size:13px; letter-spacing:.04em; }
+    .tour-details__content a { color:#176a8a; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    .tour-details__credit { padding-top:13px; border-top:1px solid var(--line); font-size:11px; }
     .about-copy p:not(.kicker) { color:var(--muted); }
     .text-link { display:inline-block; margin-top:11px; color:var(--green); border-bottom:1px solid #a9c5d2; font-size:12px; font-weight:750; }
     .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
@@ -69,10 +109,10 @@
     .amenity-icon { display:grid; place-items:center; width:39px; height:39px; margin-bottom:19px; border-radius:50%; background:#e7f3f7; color:var(--green); font-size:19px; }
     .amenity h3 { margin-bottom:6px; font:400 20px Georgia,serif; }
     .amenity p { margin:0; color:var(--muted); font-size:12px; }
-    .rate-panel { display:grid; grid-template-columns:1.1fr .9fr; overflow:hidden; color:white; background:var(--ink); }
-    .rate-photo { min-height:390px; }
+    .rate-panel { display:grid; height:clamp(390px,34vw,460px); grid-template-columns:1.1fr .9fr; overflow:hidden; color:white; background:var(--ink); }
+    .rate-photo { height:100%; min-height:0; overflow:hidden; }
     .rate-photo img { height:100%; }
-    .rate-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,6vw,72px); }
+    .rate-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(26px,4vw,54px); }
     .rate-copy h2 { max-width:420px; }
     .rate-copy p { color:#d6e8f0; font-size:14px; }
     .rate-copy .button { align-self:flex-start; margin-top:13px; color:var(--ink); background:#e3c79e; border-color:#e3c79e; }
@@ -110,13 +150,13 @@
     .owner-access-link:hover,.owner-access-link:focus-visible { opacity:1; background:rgba(255,255,255,.16); border-color:rgba(220,233,240,.75); transform:translateY(-1px); outline:2px solid #8ed7ed; outline-offset:3px; }
     .owner-access-link svg { width:14px; height:14px; flex:none; }
     @media (max-width:1100px) { .nav { width:calc(100% - 48px); } .links { gap:13px; font-size:11px; } .about-grid { gap:32px; } .amenities { grid-template-columns:repeat(2,1fr); } .wrap { width:calc(100% - 48px); } }
-    @media (max-width:860px) { .about-grid { grid-template-columns:1fr; } .about-photo { min-height:360px; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero-content { max-width:720px; } }
+    @media (max-width:860px) { .about-grid { grid-template-columns:1fr; } .about-photo,.tour-carousel { min-height:360px; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero-content { max-width:720px; } }
     @media (max-width:720px) {
       .wrap { width:calc(100% - 32px); }
       .nav { width:calc(100% - 32px); height:68px; }
       .brand { font-size:14px; }
       .brand-mark { width:36px; height:36px; }
-      .menu-toggle { display:block; }
+      .menu-toggle { display:grid; }
       .links { display:none; position:absolute; top:68px; left:0; right:0; padding:12px 22px 20px; background:var(--sand); border-bottom:1px solid var(--line); align-items:stretch; flex-direction:column; gap:0; font-size:13px; }
       .links.open { display:flex; }
       .links a { padding:10px 0; }
@@ -126,24 +166,41 @@
       .nav-dropdown.is-open .nav-dropdown-menu { display:grid; }
       .brand-logo { width:42px; height:42px; }
       .links .button { margin-top:7px; }
-      .hero { min-height:650px; min-height:calc(93svh - 68px); }
-      .hero .wrap { width:calc(100% - 32px); }
-      .hero-content { width:100%; margin-left:0; }
-      .hero::before { background:linear-gradient(90deg,rgba(12,35,76,.77),rgba(12,35,76,.34)),url('/images/resort/house-exterior.jpg') center/cover; }
+      .hero { min-height:650px; min-height:calc(100svh - 68px); }
+      .hero .wrap { width:calc(100% - 48px); }
+      .hero-content { margin-inline:auto; }
+      .hero::before { background:linear-gradient(90deg,rgba(12,35,76,.77),rgba(12,35,76,.34)),var(--hero-background-image,url('/images/resort/house-exterior.jpg')) center/cover; }
       .hero-content { padding:64px 0 72px; }
       .hero-copy { font-size:14px; }
+      .hero h1 { font-size:clamp(34px,11vw,62px); }
+      .hero .actions .button { padding-inline:12px; font-size:11px; }
       .section { padding:58px 0; }
       .about-grid,.contact-grid { grid-template-columns:1fr; gap:30px; }
       .contact-panel { padding:24px; }
-      .about-photo { min-height:330px; order:2; }
+      .about-photo,.tour-carousel { min-height:340px; order:2; }
+      .tour-carousel__copy { left:18px; bottom:128px; width:calc(100% - 36px); }
+      .tour-carousel__title { font-size:clamp(25px,7vw,32px); }
+      .tour-carousel__controls { top:14px; right:14px; }
+      .tour-carousel__previews { right:12px; bottom:12px; left:12px; width:auto; gap:7px; }
+      .tour-carousel__preview { flex-basis:84px; height:91px; }
+      .tour-details { width:min(calc(100vw - 24px),calc(100dvh - 24px)); height:min(calc(100vw - 24px + 36px),calc(100dvh - 24px)); grid-template-columns:1fr; grid-template-rows:46% minmax(0,1fr); border-radius:12px; }
+      .tour-details .tour-details__image { object-fit:contain; background:#e8edf0; }
+      .tour-details__body { display:grid; min-height:0; grid-template-rows:auto auto minmax(0,1fr); overflow:hidden; padding:14px 18px 16px; }
+      .tour-details__kicker { margin-bottom:5px; font-size:9px; }
+      .tour-details__title { max-width:none; margin:0 28px 8px 0; font-size:clamp(24px,7vw,32px); }
+      .tour-details__content { min-height:0; overflow-y:auto; padding-right:4px; overscroll-behavior:contain; }
+      .tour-details__content p { margin-bottom:10px; }
+      .tour-details__content h3 { margin:14px 0 5px; }
+      .tour-details__credit { padding-top:10px; }
+      .tour-details__close { top:10px; right:10px; }
       .cards { grid-template-columns:1fr; gap:16px; }
       .card img { height:235px; }
       .card p { min-height:0; }
       .amenities { grid-template-columns:1fr 1fr; }
       .amenity { min-height:165px; padding:19px 16px; }
-      .rate-panel { grid-template-columns:1fr; }
-      .rate-photo { min-height:260px; }
-      .rate-copy { padding:34px 25px 40px; }
+      .rate-panel { height:auto; grid-template-columns:1fr; }
+      .rate-photo { height:220px; min-height:0; }
+      .rate-copy { padding:28px 22px 32px; }
       .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:180px; gap:8px; }
       .inquiry { padding:18px; }
       .field-row { grid-template-columns:1fr; gap:0; }
@@ -170,6 +227,8 @@
     @keyframes hero-arrive { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
     @media (prefers-reduced-motion:reduce) { .reveal,.hero-content > * { animation:none!important; opacity:1!important; transform:none!important; transition:none!important; } }
     @media (max-width:520px) { .amenity { padding:20px 17px; min-height:155px; } .contact-item { padding:12px; } .contact-icon.social-icon { width:39px; height:39px; } }
+    @media (max-width:380px) { .amenities { grid-template-columns:1fr; } .amenity { min-height:0; } .tour-carousel__preview { flex:1 1 0; min-width:0; } }
+    @media (prefers-reduced-motion:reduce) { .tour-carousel__slide,.tour-carousel__slide > img,.tour-carousel__preview,.tour-carousel__preview img,.tour-carousel__details-button { transition:none!important; } .tour-details::backdrop { backdrop-filter:none; } }
 
     @media (prefers-reduced-motion: reduce) { .nav-dropdown-menu,.reveal { transition:none!important; } }
   </style>
@@ -190,7 +249,7 @@
       <div class="wrap hero-content">
         <p class="eyebrow">Your Bohol island escape</p>
         <h1>Slow down.<br>Stay a little longer.</h1>
-        <p class="hero-copy">Welcome to Bohol Royal Palm Airbnb and Tours. Enjoy a 4-day, 3-night Panglao stay with accommodation for up to four guests and two advertised tour days. Confirm current package details with the operator.</p>
+        <p class="hero-copy">Welcome to Bohol Royal Palm Airbnb and Tours. Enjoy a 4-day, 3-night Panglao stay with accommodation for up to 10 guests. Groups larger than 10 guests can message us. Two tour days are also advertised.</p>
         <div class="actions"><a class="button" href="#package">Explore the package</a><a class="button ghost" href="https://m.me/cskilen1998" target="_blank" rel="noopener noreferrer">Message the owner</a></div>
       </div>
     </section>
@@ -202,10 +261,10 @@
     </section>
     <section class="section" id="package">
       <div class="wrap">
-        <div class="section-head"><p class="kicker">Stay and discover</p><h2>The advertised Bohol package</h2><p class="lede" data-admin-description>A 4-day, 3-night stay for up to four guests, with two tour days and airport pickup advertised. Confirm the final inclusions, schedule, pickup details and availability directly with the operator.</p></div>
+        <div class="section-head"><p class="kicker">Stay and discover</p><h2>The advertised Bohol package</h2><p class="lede" data-admin-description>A 4-day, 3-night stay for up to 10 guests, with two tour days and airport pickup advertised. Groups larger than 10 guests can message us. Confirm the final inclusions, schedule, pickup details and availability directly with the operator.</p></div>
         <div class="amenities">
           <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-7h6v7"/></g></svg></span><h3>4 days / 3 nights</h3><p>Accommodation package in the Panglao area.</p></article>
-          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2Z"/></g></svg></span><h3>Up to 4 guests</h3><p>Confirm room setup and guest capacity for your dates.</p></article>
+          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2Z"/></g></svg></span><h3>Up to 10 guests</h3><p>For groups larger than 10, please message us to confirm availability.</p></article>
           <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></g></svg></span><h3>2 tour days</h3><p>Stops and the final itinerary must be confirmed.</p></article>
           <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20-5-20-5 4 5-4 5Z"/><path d="m6 11 4-7"/></g></svg></span><h3>Airport pickup</h3><p>Advertised as included; ask about pickup details and conditions.</p></article>
         </div>
@@ -225,7 +284,134 @@
     <section class="section white" id="explore">
       <div class="wrap about-grid">
         <div class="about-copy"><p class="kicker">See more of Bohol</p><h2>Plan the island days around your stay.</h2><p>Explore sample countryside stops and optional island experiences. The package advertises two tour days, but the final stops, schedule, fees and availability should be confirmed with the operator.</p><a class="button" href="/tours.html">Explore Bohol tours</a></div>
-        <div class="about-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg" alt="Chocolate Hills in Bohol" loading="lazy"></div>
+        <div class="about-photo tour-carousel" data-tour-carousel role="region" aria-label="Bohol tour destinations">
+          <div class="tour-carousel__slides">
+            <article class="tour-carousel__slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 of 9" aria-hidden="false">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Chocolate Hills</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>The hills formed from uplifted coral deposits and were shaped over time by rainwater and erosion. During the dry season, their grass turns brown, giving the Chocolate Hills their name.</p>
+                <h3>A landmark of geological importance</h3>
+                <p>The Philippine government declared them a National Geological Monument in 1988. They were submitted to UNESCO's Tentative List in 2006; tentative-list status is not the same as inscription on the World Heritage List.</p>
+                <p class="tour-details__credit">History source: <a href="https://whc.unesco.org/en/tentativelists/5024/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre</a><br>Photo: Deng45 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Hills_of_Bohol.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Philippine_Tarsier_Bohol.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Philippine Tarsier Sanctuary</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>The Philippine Tarsier Foundation, Inc. was established in 1996 to help conserve Bohol's tarsier and support research. The sanctuary in Corella gives visitors a chance to learn about this small, nocturnal primate and the work to protect it.</p>
+                <h3>Visit thoughtfully</h3>
+                <p>Follow the sanctuary's current visitor guidance and give the animals space. Their well-being comes first.</p>
+                <p class="tour-details__credit">History source: <a href="http://www.tarsierfoundation.com/news/the-tarsier-sanctuary" target="_blank" rel="noopener noreferrer">Philippine Tarsier Foundation, Inc.</a><br>Photo: John Martin Perry · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Philippine_Tarsier_Bohol.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Hinagdanan_cave%2C_Bohol.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Hinagdanan Cave</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>Local accounts say a farmer discovered the cave while clearing land and used a ladder to climb down. The name is commonly linked to the Cebuano word <em>hagdan</em>, meaning “ladder”—a story that reflects the way people entered the cave.</p>
+                <h3>A geosite on Panglao</h3>
+                <p>Hinagdanan is a limestone cave on Panglao Island and a geosite in the Bohol Island UNESCO Global Geopark.</p>
+                <p class="tour-details__credit">Sources: <a href="https://geopark.bohol.gov.ph/geological-sites/hinagdanan-cave" target="_blank" rel="noopener noreferrer">Bohol Island Geopark</a> · <a href="https://www.bohol-philippines.com/attractions/hinagdanan-cave/" target="_blank" rel="noopener noreferrer">Hinagdanan Cave local history</a><br>Photo: Qaalvin · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Hinagdanan_cave,_Bohol.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 of 9" aria-hidden="true">
+              <img src="https://static.tripzilla.ph/media/248390/conversions/01JWX0SJXW1E5BCS9S981TE6ZA-w768.webp" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Mirror of the World</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>In Libjo, Sikatuna, this botanical garden features miniature replicas of famous landmarks from around the world. It is a playful photo stop that brings global sights together in one Bohol attraction.</p>
+                <h3>A garden of miniature landmarks</h3>
+                <p>Bohol Provincial Tourism lists the Mirror of the World and Botanical Garden among the top things to do in Sikatuna.</p>
+                <p class="tour-details__credit">Destination source: <a href="https://tourism.bohol.gov.ph/visitbohol-sikatuna/" target="_blank" rel="noopener noreferrer">Bohol Provincial Tourism</a><br>Photo: TripZilla · <a href="https://www.tripzilla.ph/bohollywood-bohol-mirror-of-the-world/23176" target="_blank" rel="noopener noreferrer">Photo and destination feature</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="5 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Bilar_man-made_Forest.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Bilar Man-Made Forest</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>This shaded corridor is part of the Loboc-Bilar mahogany plantation. The even rows of tall trees are planted mahogany, not an untouched natural rainforest.</p>
+                <h3>A living landscape</h3>
+                <p>Researchers have studied the plantation's mahogany trees and their carbon storage. When visiting, enjoy the view from a safe place and stay clear of moving traffic.</p>
+                <p class="tour-details__credit">Research source: <a href="https://ovcre.uplb.edu.ph/journals-uplb/index.php/JESAM/article/view/90" target="_blank" rel="noopener noreferrer">University of the Philippines Los Baños, Journal of Environmental Science and Management</a><br>Photo: Daxster16 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Bilar_man-made_Forest.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="6 of 9" aria-hidden="true">
+              <img src="https://d2rdhxfof4qmbb.cloudfront.net/wp-content/uploads/20180926142322/Blood-Compact-Site.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Blood Compact / Sandugo Shrine</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>The Sandugo, meaning “one blood” in Visayan, is remembered as a blood compact between Datu Sikatuna and Spanish explorer Miguel Lopez de Legazpi in 1565. The seaside shrine at Bool commemorates that historic encounter.</p>
+                <h3>A landmark of Bohol history</h3>
+                <p>Bohol Provincial Tourism identifies the shrine as a monument to the compact and the friendship it represented.</p>
+                <p class="tour-details__credit">History source: <a href="https://tourism.bohol.gov.ph/visitbohol-tagbilaran/" target="_blank" rel="noopener noreferrer">Bohol Provincial Tourism: Tagbilaran City</a> · <a href="https://tourism.bohol.gov.ph/visitbohol-sikatuna/" target="_blank" rel="noopener noreferrer">Bohol Provincial Tourism: Sikatuna</a><br>Photo: Travel.Earth · <a href="https://travel.earth/8-reasons-visit-bohol-philippines/" target="_blank" rel="noopener noreferrer">Photo and history feature</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="7 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Baclayon_Church_Bohol_1.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Baclayon Church</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>Baclayon's parish was founded by Jesuits in 1596, while the historic church structure dates to 1727. The church is recognized as both a National Cultural Treasure and a National Historical Landmark.</p>
+                <h3>Faith and heritage</h3>
+                <p>The church remains an active place of worship. Please respect services, local guidance, and any areas that are closed to visitors.</p>
+                <p class="tour-details__credit">History source: <a href="https://tourism.bohol.gov.ph/2023/04/04/visita-iglesia-de-bohol/" target="_blank" rel="noopener noreferrer">Bohol Provincial Tourism: Visita Iglesia de Bohol</a><br>Photo: Philip Nalangan · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Baclayon_Church_Bohol_1.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="8 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Alona_Beach%2C_Panglao.jpg" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">Panglao &amp; Alona Beach</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>Alona Beach is a white-sand shoreline on Panglao, known for its coastal scenery and coral-rich waters. The Department of Tourism highlights snorkeling and diving among the area's popular activities.</p>
+                <h3>Enjoy the coast responsibly</h3>
+                <p>Sea conditions and activity access can change. Follow local guidance and confirm current conditions before entering the water.</p>
+                <p class="tour-details__credit">Destination source: <a href="https://tourism.gov.ph/explore/alona-beach/" target="_blank" rel="noopener noreferrer">Philippines Department of Tourism</a><br>Photo: Marife.altabano · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Alona_Beach,_Panglao.jpg" target="_blank" rel="noopener noreferrer">View image source</a></p>
+              </template>
+            </article>
+            <article class="tour-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="9 of 9" aria-hidden="true">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/St._Joseph_Cathedral_Tagbilaran_004.JPG" alt="" loading="lazy" decoding="async">
+              <div class="tour-carousel__shade"></div>
+              <div class="tour-carousel__copy"><p class="tour-carousel__eyebrow"><span>Discover Bohol</span></p><h3 class="tour-carousel__title">More heritage stops</h3><button class="tour-carousel__details-button" type="button" data-carousel-details aria-haspopup="dialog" aria-controls="tour-destination-dialog">View details <span aria-hidden="true">↗</span></button></div>
+              <template data-carousel-detail>
+                <p>Bohol's heritage route includes historic churches and cultural landmarks across the island. The provincial Visita Iglesia guide highlights seven churches, including St. Joseph the Worker Cathedral in Tagbilaran.</p>
+                <h3>Plan a respectful visit</h3>
+                <p>Churches are active religious spaces. Confirm opening times with the parish or tour operator, and avoid interrupting services.</p>
+                <p class="tour-details__credit">History source: <a href="https://tourism.bohol.gov.ph/2023/04/04/visita-iglesia-de-bohol/" target="_blank" rel="noopener noreferrer">Bohol Provincial Tourism: Visita Iglesia de Bohol</a><br>Photo: Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Cathedral_Tagbilaran_004.JPG" target="_blank" rel="noopener noreferrer">Image and license details</a></p>
+              </template>
+            </article>
+          </div>
+          <div class="tour-carousel__controls" aria-label="Carousel controls">
+            <button class="tour-carousel__control" type="button" data-carousel-prev aria-label="Previous destination">‹</button>
+            <button class="tour-carousel__control" type="button" data-carousel-pause aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+            <button class="tour-carousel__control" type="button" data-carousel-next aria-label="Next destination">›</button>
+          </div>
+          <div class="tour-carousel__previews" data-carousel-previews role="group" aria-label="Choose a destination">
+            <button class="tour-carousel__preview" type="button" data-carousel-to="1" aria-label="Show Philippine Tarsier Sanctuary"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Philippine_Tarsier_Bohol.jpg" alt="" loading="lazy" decoding="async"><span>Philippine Tarsier</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="2" aria-label="Show Hinagdanan Cave"><img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Hinagdanan_cave%2C_Bohol.jpg" alt="" loading="lazy" decoding="async"><span>Hinagdanan Cave</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="3" aria-label="Show Mirror of the World"><img src="https://static.tripzilla.ph/media/248390/conversions/01JWX0SJXW1E5BCS9S981TE6ZA-w768.webp" alt="" loading="lazy" decoding="async"><span>Mirror of the World</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="4" aria-label="Show Bilar Man-Made Forest"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Bilar_man-made_Forest.jpg" alt="" loading="lazy" decoding="async"><span>Bilar Forest</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="5" aria-label="Show Blood Compact / Sandugo Shrine"><img src="https://d2rdhxfof4qmbb.cloudfront.net/wp-content/uploads/20180926142322/Blood-Compact-Site.jpg" alt="" loading="lazy" decoding="async"><span>Sandugo Shrine</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="6" aria-label="Show Baclayon Church"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Baclayon_Church_Bohol_1.jpg" alt="" loading="lazy" decoding="async"><span>Baclayon Church</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="7" aria-label="Show Panglao and Alona Beach"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Alona_Beach%2C_Panglao.jpg" alt="" loading="lazy" decoding="async"><span>Alona Beach</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="8" aria-label="Show more heritage stops"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/St._Joseph_Cathedral_Tagbilaran_004.JPG" alt="" loading="lazy" decoding="async"><span>Heritage stops</span></button>
+            <button class="tour-carousel__preview" type="button" data-carousel-to="0" aria-label="Show Chocolate Hills"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg" alt="" loading="lazy" decoding="async"><span>Chocolate Hills</span></button>
+          </div>
+          <dialog class="tour-details" id="tour-destination-dialog" data-carousel-dialog aria-labelledby="tour-details-title">
+            <button class="tour-details__close" type="button" data-carousel-dialog-close aria-label="Close destination details">×</button>
+            <img class="tour-details__image" data-carousel-dialog-image alt="">
+            <div class="tour-details__body">
+              <p class="tour-details__kicker">Bohol destination story</p>
+              <h2 class="tour-details__title" id="tour-details-title" data-carousel-dialog-title></h2>
+              <div class="tour-details__content" data-carousel-dialog-content></div>
+            </div>
+          </dialog>
+        </div>
       </div>
     </section>
     <section class="section white" id="amenities">
@@ -233,9 +419,9 @@
         <div class="section-head center"><p class="kicker">Make yourself at home</p><h2>Amenities &amp; experiences</h2><p class="lede">The source package lists these facilities and provisions. Ask the operator to confirm what is currently available and included with your stay.</p></div>
         <div class="amenities">
           <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></g></svg></span><h3>Swimming pool</h3><p>An on-site pool is shown in the property photos. Confirm guest access and pool hours before arrival.</p></article>
-          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 3-3 3-3 6s3 3 3 6M16 3c0 3-3 3-3 6s3 3 3 6M12 16v5"/></g></svg></span><h3>Kitchen and dining</h3><p>Photos show a kitchen and dining area. Confirm guest access and current provisions.</p></article>
+          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 3-3 3-3 6s3 3 3 6M16 3c0 3-3 3-3 6s3 3 3 6M12 16v5"/></g></svg></span><h3>Kitchen and dining</h3><p>Use the kitchen and dining area. All foods in the kitchen are free for guests, including rice, chicken, coffee, juice, and more.</p></article>
           <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></g></svg></span><h3>Wi-Fi and TV</h3><p>Listed in the package information; ask the operator to confirm availability.</p></article>
-          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></g></svg></span><h3>Guest provisions</h3><p>Some food supplies are mentioned. Confirm current items and quantities before arrival.</p></article>
+          <article class="amenity"><span class="amenity-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></g></svg></span><h3>Free guest provisions</h3><p>Rice, chicken, coffee, juice, and other foods in the kitchen are free for guests.</p></article>
         </div>
       </div>
     </section>

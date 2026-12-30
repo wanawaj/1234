@@ -31,7 +31,7 @@
     .links a:not(.button):hover,.nav-dropdown.is-active .nav-dropdown-trigger { color:#987341; }
     
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:45px; padding:0 19px; border:1px solid var(--green); border-radius:3px; background:var(--green); color:white; font-size:12px; font-weight:750; cursor:pointer; }
-    .menu-toggle { display:none; border:0; background:none; color:var(--ink); font-size:25px; cursor:pointer; }
+    .menu-toggle { display:none; min-width:44px; min-height:44px; flex:none; place-items:center; padding:0; border:0; background:none; color:var(--ink); font-size:25px; cursor:pointer; }
     .hero { position:relative; overflow:hidden; padding:91px 0 92px; color:white; background:linear-gradient(95deg,#173e68 4%,#142b52e8 54%,#142b5270),url('https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg') center/cover; }
     .hero-inner { max-width:720px; }
     .kicker { margin:0 0 11px; color:#a67e4c; font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
@@ -105,7 +105,7 @@
       .nav { height:78px; }
       .brand { font-size:14px; } .brand-logo { width:42px; height:42px; }
       .mark { width:35px; height:35px; } .brand-logo { width:42px; height:42px; }
-      .menu-toggle { display:block; }
+      .menu-toggle { display:grid; }
       .links { display:none; position:absolute; top:78px; left:0; right:0; padding:10px 22px 18px; align-items:stretch; flex-direction:column; gap:0; background:var(--sand); border-bottom:1px solid var(--line); font-size:13px; }
       .links.open { display:flex; }
       .links a { padding:9px 0; }
@@ -129,7 +129,7 @@
     <nav class="links" aria-label="Main navigation"><a href="/#about">About</a><a href="/#package">Package</a><a href="/#stay">Stay</a><div class="nav-dropdown is-active"><button class="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">Tours</button><div class="nav-dropdown-menu"><a href="/tours.html#destinations" data-tour-nav="destinations">Destinations</a><a href="/tours.html#optional" data-tour-nav="optional">Optional experiences</a><a href="/tours.html#all" data-tour-nav="all">View all tours</a></div></div><a href="/#amenities">Amenities</a><a href="/#gallery">Gallery</a><a href="/#contact">Contact</a><a class="button" href="https://m.me/cskilen1998" target="_blank" rel="noopener noreferrer">Inquire now</a></nav>
   </div></header>
   <main>
-    <section class="hero"><div class="wrap hero-inner"><p class="kicker">Bohol, at your own pace</p><h1>Make room for island days.</h1><p>The advertised package is a 4-day, 3-night stay for up to four guests, with two days of tours. Explore sample destinations and optional experiences below; the final schedule and inclusions must be confirmed with the operator.</p><div class="stats"><span class="stat">4 days / 3 nights</span><span class="stat">Up to 4 guests</span><span class="stat">2 advertised tour days</span><span class="stat">Airport pickup advertised · confirm details</span></div><a class="button" href="https://m.me/cskilen1998" target="_blank" rel="noopener noreferrer">Ask about the package</a></div></section>
+    <section class="hero"><div class="wrap hero-inner"><p class="kicker">Bohol, at your own pace</p><h1>Make room for island days.</h1><p>The advertised package is a 4-day, 3-night stay for up to 10 guests, with two days of tours. Groups larger than 10 guests can message us. Explore sample destinations and optional experiences below; the final schedule and inclusions must be confirmed with the operator.</p><div class="stats"><span class="stat">4 days / 3 nights</span><span class="stat">Up to 10 guests</span><span class="stat">2 advertised tour days</span><span class="stat">Airport pickup advertised · confirm details</span></div><a class="button" href="https://m.me/cskilen1998" target="_blank" rel="noopener noreferrer">Ask about the package</a></div></section>
     <div class="tour-filter-shell"><div class="wrap"><div class="tour-filter" role="group" aria-label="Filter tour information"><button type="button" class="filter-button is-active" data-tour-filter="all" aria-pressed="true">All tour information</button><button type="button" class="filter-button" data-tour-filter="destinations" aria-pressed="false">Destinations</button><button type="button" class="filter-button" data-tour-filter="optional" aria-pressed="false">Optional experiences</button></div></div></div><section class="section white tour-content-section" id="destinations" data-tour-section="destinations"><div class="wrap">
       <div class="section-head"><p class="kicker">Sample destinations</p><h2>Explore Bohol</h2><p class="lede">These are sample countryside and island stops only. The package advertises two tour days, but the final itinerary, entrance fees, transport and actual stops depend on confirmation from the operator.</p></div>
       <div class="cards">

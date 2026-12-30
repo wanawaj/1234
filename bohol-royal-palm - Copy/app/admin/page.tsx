@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Images, Save, UploadCloud, Eye, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Images, Save, UploadCloud, Eye, ExternalLink, PanelsTopLeft } from "lucide-react";
 import { useAdminData } from "./AdminShell";
 
 export default function AdminDashboardPage() {
@@ -32,7 +32,11 @@ export default function AdminDashboardPage() {
       </div>
     </section>
 
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <Link href="/admin/editor" className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-6">
+        <div className="flex items-start justify-between"><span className="grid size-11 place-items-center rounded-xl bg-sky-50 text-blue-900"><PanelsTopLeft className="size-5" /></span><ArrowUpRight className="size-5 text-stone-400 transition group-hover:text-blue-800" /></div>
+        <p className="mt-5 text-sm font-semibold text-stone-800">Edit your website</p><p className="mt-1 text-xs leading-5 text-stone-500">Click text or photos on the live page to change what visitors see.</p>
+      </Link>
       <Link href="/admin/gallery" className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-6">
         <div className="flex items-start justify-between"><span className="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-900"><Images className="size-5" /></span><ArrowUpRight className="size-5 text-stone-400 transition group-hover:text-blue-800" /></div>
         <p className="mt-5 text-3xl font-semibold tracking-tight tabular-nums">{content.pictures.length}</p><p className="mt-1 text-sm font-semibold text-stone-800">Owner-uploaded photos</p><p className="mt-1 text-xs leading-5 text-stone-500">Manage the images visitors see on your website.</p>
